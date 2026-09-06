@@ -1,0 +1,8 @@
+README.md
+app.py
+pyproject.toml
+workout_plan_generator.egg-info/PKG-INFO
+workout_plan_generator.egg-info/SOURCES.txt
+workout_plan_generator.egg-info/dependency_links.txt
+workout_plan_generator.egg-info/requires.txt
+workout_plan_generator.egg-info/top_level.txt

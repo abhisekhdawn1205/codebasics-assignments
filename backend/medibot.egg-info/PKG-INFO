@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: medibot
+Version: 0.1.0
+Summary: Secure advanced RAG assistant for MediAssist Health Network
+Requires-Python: >=3.10
+Requires-Dist: fastapi>=0.115
+Requires-Dist: uvicorn[standard]>=0.30
+Requires-Dist: pydantic-settings>=2.4
+Requires-Dist: python-jose[cryptography]>=3.3
+Requires-Dist: qdrant-client>=1.13
+Requires-Dist: fastembed>=0.5
+Requires-Dist: langchain<0.4,>=0.3
+Requires-Dist: langchain-core<0.4,>=0.3
+Requires-Dist: langchain-groq>=0.2
+Requires-Dist: docling>=2.20
+Requires-Dist: sentence-transformers>=3.4
+Requires-Dist: pytest>=8.3

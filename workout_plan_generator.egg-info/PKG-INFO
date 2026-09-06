@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: workout-plan-generator
+Version: 0.1.0
+Summary: A Streamlit app for generating personalized workout plans with Groq.
+Requires-Python: >=3.10
+Requires-Dist: groq>=0.13.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: streamlit>=1.40.0

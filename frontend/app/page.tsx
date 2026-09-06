@@ -1,0 +1,18 @@
+"use client";
+import { FormEvent, useState } from "react";
+
+const API = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const users = [
+  ["dr.mehta", "doctor"], ["nurse.priya", "nurse"], ["billing.ravi", "billing_executive"], ["tech.anand", "technician"], ["admin.sys", "admin"],
+];
+type Session = { access_token: string; role: string; collections: string[] };
+type Reply = { answer: string; retrieval_type: string; sources: { source_document: string; section_title: string; collection: string }[] };
+
+export default function Home() {
+  const [session, setSession] = useState<Session | null>(null), [username, setUsername] = useState("dr.mehta"), [password, setPassword] = useState("doctor"), [question, setQuestion] = useState(""), [reply, setReply] = useState<Reply | null>(null), [error, setError] = useState(""), [loading, setLoading] = useState(false);
+  async function login(e: FormEvent) { e.preventDefault(); setError(""); const r = await fetch(`${API}/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ username, password }) }); if (!r.ok) return setError("Login failed. Use one of the listed demo accounts."); setSession(await r.json()); }
+  async function ask(e: FormEvent) { e.preventDefault(); if (!session) return; setLoading(true); setError(""); setReply(null); const r = await fetch(`${API}/chat`, { method: "POST", headers: { "Content-Type": "application/json", Authorization: `Bearer ${session.access_token}` }, body: JSON.stringify({ question }) }); const data = await r.json(); setLoading(false); if (!r.ok) return setError(data.detail ?? "Request failed"); setReply(data); }
+  if (!session) return <main className="login"><section><p className="eyebrow">MEDIASSIST HEALTH NETWORK</p><h1>MediBot</h1><p className="sub">Secure, cited clinical knowledge.</p><form onSubmit={login}><label>Username<input value={username} onChange={e => setUsername(e.target.value)} /></label><label>Password<input type="password" value={password} onChange={e => setPassword(e.target.value)} /></label><button>Sign in</button></form>{error && <p className="error">{error}</p>}<p className="demo">Demo accounts (password equals role): {users.map(([u, r]) => <button className="link" type="button" key={u} onClick={() => {setUsername(u);setPassword(r)}}>{u}</button>)}</p></section></main>;
+  return <main className="shell"><aside><p className="eyebrow">SIGNED IN AS</p><h2>{session.role.replace("_", " ")}</h2><p className="tiny">Authorized collections</p><div className="tags">{session.collections.map(c => <span key={c}>{c}</span>)}</div><button className="signout" onClick={() => {setSession(null);setReply(null)}}>Sign out</button></aside><section className="chat"><header><div><p className="eyebrow">MEDIASSIST</p><h1>MediBot</h1></div><span className="secure">RBAC protected</span></header><div className="conversation">{!reply && <p className="empty">Ask about procedures, policies, coding, or authorized operational statistics.</p>}{error && <div className="error card">{error}</div>}{reply && <article className="card"><span className="pill">{reply.retrieval_type === "sql_rag" ? "SQL RAG" : "Hybrid RAG"}</span><p>{reply.answer}</p>{reply.sources?.length > 0 && <footer><strong>Authorized sources</strong>{reply.sources.map((s, i) => <div key={i}>{s.source_document} <em>- {s.section_title}</em></div>)}</footer>}</article>}</div><form className="ask" onSubmit={ask}><input placeholder="Ask MediBot..." value={question} onChange={e => setQuestion(e.target.value)} /><button disabled={loading}>{loading ? "Searching..." : "Send"}</button></form></section></main>;
+}
+

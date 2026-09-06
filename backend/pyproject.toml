@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medibot"
+version = "0.1.0"
+description = "Secure advanced RAG assistant for MediAssist Health Network"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic-settings>=2.4",
+    "python-jose[cryptography]>=3.3",
+    "qdrant-client>=1.13",
+    "fastembed>=0.5",
+    "langchain>=0.3,<0.4",
+    "langchain-core>=0.3,<0.4",
+    "langchain-groq>=0.2",
+    "docling>=2.20",
+    "sentence-transformers>=3.4",
+    "pytest>=8.3",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

@@ -1,0 +1,8 @@
+.env
+__pycache__/
+.pytest_cache/
+.next/
+node_modules/
+data/qdrant/
+data/mediassist.db
+data/source/
